@@ -1,0 +1,19 @@
+ Answer 5:
+
+Django Model Relationships:
+In Django, we can use the following relationships:
+1. Restaurant and MenuItem (ForeignKey): One restaurant can have many menu items,
+ so we use ForeignKey in the MenuItem model to connect it with Restaurant.
+2. Order and MenuItem (ManyToManyField with Through Model): One order can contain 
+multiple menu items, and the same menu item can be included in different orders. 
+We use a through model called OrderItem to store extra details like quantity and price.
+
+MVT Architecture:
+Django follows the Model-View-Template (MVT) architecture. Query logic is written 
+in the View because it handles data processing and communicates with the database. 
+The Template is only used to display data.
+Benefits:
+Keeping query logic in views makes the code easier to manage. When migrating from 
+SQLite to MySQL, we mainly need to update the database settings. 
+The views and templates can remain mostly unchanged because Django ORM handles database
+operations.

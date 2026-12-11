@@ -1,0 +1,24 @@
+{% extends 'menuapp/base.html' %}
+
+{% block title %}Restaurants - DineQuick{% endblock %}
+
+{% block content %}
+    <h1>Available Restaurants</h1>
+    <p class="muted">Browse active restaurants and explore their menus to place a quick order.</p>
+
+    {% if restaurants %}
+        <div class="grid">
+            {% for restaurant in restaurants %}
+                <div class="card">
+                    <h2 style="margin-top: 0;">{{ restaurant.name }}</h2>
+                    <p class="muted">{{ restaurant.address }}</p>
+                    <a class="btn" href="{% url 'menu_list' restaurant.id %}">View Menu</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card">
+            <p class="muted">No active restaurants are available right now. Please add one in the Django admin.</p>
+        </div>
+    {% endif %}
+{% endblock %}

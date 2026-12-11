@@ -1,0 +1,32 @@
+{% extends 'menuapp/base.html' %}
+
+{% block title %}Register - DineQuick{% endblock %}
+
+{% block content %}
+    <div class="card" style="max-width: 480px; margin: 1.5rem auto;">
+        <h1 style="margin-top: 0;">Create Account</h1>
+        <form method="post" onsubmit="this.querySelector('button[type=submit]').disabled = true;">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-error">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        {{ field.errors }}
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn" style="width: 100%;">Register</button>
+        </form>
+
+        <p class="muted" style="margin-bottom: 0; margin-top: 1rem; text-align: center;">
+            Already have an account? <a href="{% url 'login' %}">Login here</a>
+        </p>
+    </div>
+{% endblock %}

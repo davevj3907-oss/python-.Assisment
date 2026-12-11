@@ -1,0 +1,18 @@
+{% extends 'miniproject/base.html' %}
+
+{% block content %}
+<h2>Available Restaurants</h2>
+
+{% for restaurant in restaurants %}
+<div class="card p-3 mb-3">
+    <h4>{{ restaurant.name }}</h4>
+    <p>{{ restaurant.address }}</p>
+
+    <a href="{% url 'menu_list' restaurant.id %}"
+       class="btn btn-primary">View Menu</a>
+</div>
+{% empty %}
+<p>No restaurants available.</p>
+{% endfor %}
+
+{% endblock %}

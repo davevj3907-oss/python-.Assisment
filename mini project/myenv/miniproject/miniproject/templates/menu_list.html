@@ -1,0 +1,49 @@
+{% extends 'miniproject/base.html' %}
+
+{% block content %}
+<h2>{{ restaurant.name }} Menu</h2>
+
+<form method="post"
+      action="{% url 'place_order' restaurant.id %}">
+    {% csrf_token %}
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Item</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Quantity</th>
+        </tr>
+
+        {% for item in items %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.category }}</td>
+            <td>Rs. {{ item.price }}</td>
+            <td>
+                <input type="number"
+                       name="quantity_{{ item.id }}"
+                       value="0"
+                       min="0"
+                       class="form-control">
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No menu items available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% if user.is_authenticated %}
+        <button type="submit" class="btn btn-success">
+            Place Order
+        </button>
+    {% else %}
+        <a href="{% url 'login' %}" class="btn btn-primary">
+            Login to Place Order
+        </a>
+    {% endif %}
+</form>
+
+{% endblock %}

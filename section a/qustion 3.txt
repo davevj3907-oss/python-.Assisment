@@ -1,0 +1,12 @@
+### Answer 3:
+
+Inheritance:
+
+Inheritance is useful because SeniorPartner is also a type of DeliveryPartner. Both have common details like name, phone number and active orders.
+So, instead of writing the same code again, SeniorPartner can use the properties and methods of DeliveryPartner. It can also have its own extra property, performance_score. This makes the code simple and easy to manage.
+
+Method Overriding:
+
+Method overriding allows a child class to change the working of a parent class method.
+Here, SeniorPartner uses its own `assign_order()` method to save the performance score in a file while assigning an order. Normal DeliveryPartner can assign orders without saving the score.
+This helps both classes perform the same task in different ways.

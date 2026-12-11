@@ -1,0 +1,11 @@
+{% extends 'miniproject/base.html' %}
+
+{% block content %}
+<h2>Order Successful!</h2>
+
+<p>Your order number is: {{ order.id }}</p>
+<p>Total Bill: Rs. {{ order.total_amount }}</p>
+<p>Status: {{ order.status }}</p>
+
+<a href="/" class="btn btn-primary">Back to Home</a>
+{% endblock %}

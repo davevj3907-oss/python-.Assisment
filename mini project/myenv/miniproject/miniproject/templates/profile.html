@@ -1,0 +1,20 @@
+{% extends 'miniproject/base.html' %}
+
+{% block content %}
+<h2>My Profile</h2>
+
+{% if profile.photo %}
+<img src="{{ profile.photo.url }}"
+     width="120" height="120" alt="Profile Photo">
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-success">
+        Update Profile
+    </button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Restaurant Menu</h2>
+
+<a href="{% url 'menu_add' %}" class="btn btn-success">
+    Add Menu Item
+</a>
+
+<table class="table table-bordered mt-3">
+
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Category</th>
+        <th>Available</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for item in items %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.price }}</td>
+        <td>{{ item.category }}</td>
+        <td>{{ item.available }}</td>
+
+        <td>
+            <a href="{% url 'menu_edit' item.pk %}"
+               class="btn btn-primary btn-sm">Edit</a>
+
+            <a href="{% url 'menu_delete' item.pk %}"
+               class="btn btn-danger btn-sm">Delete</a>
+        </td>
+    </tr>
+
+    {% empty %}
+    <tr>
+        <td colspan="5">No menu items found.</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}

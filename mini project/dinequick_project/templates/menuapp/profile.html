@@ -1,0 +1,76 @@
+{% extends 'menuapp/base.html' %}
+
+{% block title %}My Profile - DineQuick{% endblock %}
+
+{% block content %}
+    <h1>My Profile</h1>
+
+    <div class="card" style="display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap;">
+        <div>
+            {% if profile.photo %}
+                <img
+                    src="{{ profile.photo.url }}"
+                    alt="Profile Photo"
+                    style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 2px solid #e5e7eb;"
+                >
+            {% else %}
+                <div style="width: 120px; height: 120px; border-radius: 50%; background: #e5e7eb; display: flex; align-items: center; justify-content: center; color: #6b7280; font-weight: 600;">
+                    No Photo
+                </div>
+            {% endif %}
+        </div>
+
+        <div style="flex: 1; min-width: 240px;">
+            <p style="margin-top: 0;">
+                <strong>Username:</strong> {{ user.username }}<br>
+                <strong>Email:</strong> {{ user.email|default:"Not provided" }}<br>
+                <strong>Name:</strong> {{ user.first_name|default:"Not provided" }}<br>
+                <strong>Phone:</strong> {{ profile.phone|default:"Not provided" }}
+            </p>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            {{ field.errors }}
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn">Save Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top: 0;">Recent Orders</h2>
+        {% if recent_orders %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Restaurant</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in recent_orders %}
+                        <tr>
+                            <td>#{{ order.id }}</td>
+                            <td>{{ order.restaurant.name }}</td>
+                            <td>&#8377;{{ order.total_amount }}</td>
+                            <td>{{ order.get_status_display }}</td>
+                            <td>{{ order.created_at|date:"M d, Y H:i" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="muted">You haven't placed any orders yet.</p>
+        {% endif %}
+    </div>
+{% endblock %}

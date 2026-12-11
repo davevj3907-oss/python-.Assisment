@@ -1,0 +1,58 @@
+{% extends 'menuapp/base.html' %}
+
+{% block title %}{{ restaurant.name }} Menu - DineQuick{% endblock %}
+
+{% block content %}
+    <p><a href="{% url 'restaurant_list' %}">&larr; Back to Restaurants</a></p>
+
+    <div class="card">
+        <h1 style="margin-top: 0;">{{ restaurant.name }}</h1>
+        <p class="muted" style="margin-bottom: 0;">{{ restaurant.address }}</p>
+    </div>
+
+    {% if menu_items %}
+        <form method="post" action="{% url 'place_order' restaurant.id %}" class="card">
+            {% csrf_token %}
+            <h2 style="margin-top: 0;">Menu Items</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                        <th style="width: 110px;">Quantity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in menu_items %}
+                        <tr>
+                            <td><strong>{{ item.name }}</strong></td>
+                            <td class="muted">{{ item.description|default:"-" }}</td>
+                            <td>&#8377;{{ item.price }}</td>
+                            <td>
+                                <input
+                                    type="number"
+                                    name="quantity_{{ item.id }}"
+                                    min="0"
+                                    value="0"
+                                    aria-label="Quantity for {{ item.name }}"
+                                >
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div style="margin-top: 1.25rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                <button type="submit" class="btn">Place Order</button>
+                {% if not user.is_authenticated %}
+                    <span class="muted">Please <a href="{% url 'login' %}?next={% url 'menu_list' restaurant.id %}">log in</a> to complete your order.</span>
+                {% endif %}
+            </div>
+        </form>
+    {% else %}
+        <div class="card">
+            <p class="muted">No menu items are currently available for this restaurant.</p>
+        </div>
+    {% endif %}
+{% endblock %}
